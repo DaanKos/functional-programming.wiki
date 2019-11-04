@@ -14,4 +14,6 @@ Uiteindelijk heb ik voor dit concept gekozen: Een wereldkaart waar per land/regi
 
 !![Conceptvoorbeeld](https://i.imgur.com/Gkgmqew.png)
 
+_De gebruikte termen in dit voorbeeld zijn volledig willekeurig en zijn NIET gebaseerd op de data uit de database_
+
 Meer informatie over het concept kun je vinden op de concept pagina in deze wiki!
