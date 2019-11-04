@@ -9,3 +9,9 @@ Vlak na deze introductie kwam Rik langs om ons wat te vertellen over de wensen d
 Na deze presentatie ben ik begonnen met het brainstormen voor een concept voor een datavisualisatie. In eerste instantie dacht ik al snel aan iets met een (wereld)kaart. Dit vond ik eerst niet zo'n heel interessant idee, waardoor ik even uitweek naar iets in de categorie "Ontspanning, sport en spel", en hoe de objecten in deze categorie over de jaren zijn veranderd. Maar, toen ik wat dieper in de data dook zag ik dat er veel objecten zijn die onder deze categorie vallen, maar er eigenlijk niet helemaal bij passen (bijv. "Model van een kip" en "Bundel pakpapier"). Omdat de objecten die ik in deze categorie tegen kwam tegenvielen, heb ik dit idee geschrapt. Later gaf Laurens aan dat de GeoNames + Latitude en Longitude van objecten binnenkort in de database van het NMVW beschikbaar zullen zijn, waardoor ik toch graag iets met de locatie van de objecten wil doen.
 
 Ik vond het behoorlijk lastig om tot een concreet concept te komen.
+
+Uiteindelijk heb ik voor dit concept gekozen: Een wereldkaart waar per land/regio staat aangeven welk van de categorieen het meest voorkomt. Dit is later evt. uit te breiden door interactie toe te voegen waarin een specifieke tijdsperiode kan worden aangegeven voor deze data. 
+
+!![Conceptvoorbeeld](https://i.imgur.com/Gkgmqew.png)
+
+Meer informatie over het concept kun je vinden op de concept pagina in deze wiki!
