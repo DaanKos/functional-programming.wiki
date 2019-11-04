@@ -1,6 +1,6 @@
 # Week 1
 
-## Maandag 4 november
+## Maandag - 4 november 2019
 
 Op maandagochtend hebben we een introductie gehad voor functional programming. In dit vak gaan we aan de slag met het creëren van (statische) datavisualisaties met d3.
 
