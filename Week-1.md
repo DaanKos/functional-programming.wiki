@@ -1,0 +1,9 @@
+# Week 1
+
+## Maandag 4 november
+
+Op maandagochtend hebben we een introductie gehad voor functional programming. In dit vak gaan we aan de slag met het creëren van (statische) datavisualisaties met d3.
+
+Vlak na deze introductie kwam Rik langs om ons wat te vertellen over de wensen die hij en het NMVW hebben op het gebied van interactieve datavisualisaties. Hij vertelde dat het Tropenmuseum begin 2020 een vaste opstelling wil plaatsen in het museum die meer over het verleden van het Tropenmuseum en de collectie van het NMVW verteld. Wij krijgen de mogelijkheid om voor deze opstelling een visualisatie te bedenken die de collectie van het NMVW visualiseert. Hierbij gaf Rik voorbeelden, zoals bijv. een top 10 met de meest voorkomende trefwoorden of een top 10 met de meest voorkomende voorwerp materialen.
+
+Na deze presentatie ben ik begonnen met het brainstormen voor een concept voor een datavisualisatie. In eerste instantie dacht ik al snel aan iets met een (wereld)kaart. Dit vond ik eerst niet zo'n heel interessant idee, waardoor ik even uitweek naar iets in de categorie "Ontspanning, sport en spel", en hoe de objecten in deze categorie over de jaren zijn veranderd. Maar, toen ik wat dieper in de data dook zag ik dat er veel objecten zijn die onder deze categorie vallen, maar er eigenlijk niet helemaal bij passen (bijv. "Model van een kip" en "Bundel pakpapier"). Omdat de objecten die ik in deze categorie tegen kwam tegenvielen, heb ik dit idee geschrapt. Later gaf Laurens aan dat de Latitude en Longitude van objecten binnenkort in de database van het NMVW beschikbaar zullen zijn, waardoor ik toch graag iets met de locatie van de objecten wil doen.
