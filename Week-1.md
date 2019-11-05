@@ -24,4 +24,58 @@ Aan het begin van de dinsdag heb ik nog even een kleine aanpassing gemaakt in he
 
 ![Aangepast conceptvoorbeeld](https://i.imgur.com/BmB3guS.png)
 
-Verder hebben we op dinsdag presentaties gehad over functional programming en de voordelen hiervan. Sinds ik codeer, ben ik eigenlijk altijd al **heel erg** object-oriented geweest in mijn JavaScript code. Toen ik tijdens deze presentatie hoorde dat de uiteindelijke code die ik oplever zo functioneel mogelijk moet zijn, gebaseerd op functional programming dus. Ik denk dat dit een behoorlijke stap gaat zijn voor mij, dus ik vrees er wel een beetje voor dat ik langer doe over het schrijven van de code.
+Verder hebben we op dinsdag presentaties gehad over functional programming en de voordelen hiervan. Sinds ik codeer, ben ik eigenlijk altijd al **heel erg** object-oriented geweest in mijn JavaScript code. Toen ik tijdens deze presentatie hoorde dat de uiteindelijke code die ik oplever zo functioneel mogelijk moet zijn, gebaseerd op functional programming dus. Ik denk dat dit een behoorlijke stap gaat zijn voor mij, dus ik vrees er wel een beetje voor dat ik langer doe over het schrijven van de code. De presentatie was wel erg duidelijk, dus ik hoop dat ik het snel op kan pakken.
+
+Ook heb ik op dinsdag mijn concept aan Cindy laten zien. Cindy leek benieuwd naar de uitwerking, en ze stelde een paar goede vragen. Ik merkte vooral dat ik eigenlijk geen doelgroep heb op dit moment, werken met een doelgroep in je achterhoofd maakt het makkelijker om te focussen. Op dit moment wil ik vooral graag weten of mijn uitwerking technisch mogelijk is, anders kan ik overgaan op een nieuw concept. Op woensdag komt Ivo weer langs en hoop ik antwoord te krijgen op deze vraag, zodat ik me kan stortten op de uitwerking of een nieuw concept.
+
+Ik heb ook een oefening gedaan omtrent het opschonen van data. Dit heb ik eerst erg object-oriented geschreven. De data die ik hiervoor gebruikte was de door studenten ingevulde survey resultaten van Datavis #2. Hier heb ik de vraag "Wat is je lievelingskleur? (hex code)" aangepakt. Hier stonden vooral veel hex codes zonder # in, maar ook plain text antwoorden als "Donkergrijs". Ik heb wat code geschreven die een # toevoegt waar het nodig is en antwoorden die niet in het HEX code format passen leeg maakt.
+
+Omdat ik deze code eerst met een object-oriented mindset had geschreven, was deze code behoorlijk lang.
+```
+// Note that I had first copy-pasted the full list of answers and saved it as a string, this code is not here because it would make this codeblock 85 lines longer
+var favouriteColorArray = favouriteColorString.split('\n');
+
+function addHashtags(fedArray){
+    var arrayWithAddedHashtags = [];
+    var currentString = "";
+    for (currentString of fedArray){
+        currentString = removeWhiteSpace(currentString);
+        var doesStringNeedHashtag = checkIfHashtagIsNeeded(currentString);
+        var isStringCorrectLength = checkIfStringLengthIsCorrect(currentString);
+
+
+        if (doesStringNeedHashtag == 1 && isStringCorrectLength == 1){
+            arrayWithAddedHashtags.push("#" + currentString);
+        } else if (doesStringNeedHashtag == 1 && isStringCorrectLength == 0) {
+            currentString = "";
+            arrayWithAddedHashtags.push(currentString);
+            console.log("This string is unfitting for this format, making it empty");
+        } else {
+            arrayWithAddedHashtags.push(currentString);
+        }
+    }
+    return arrayWithAddedHashtags
+}
+
+function removeWhiteSpace(stringThatNeedsWhiteSpaceRemoved){
+    return stringThatNeedsWhiteSpaceRemoved.replace(/\s/g, '');
+}
+
+function checkIfStringLengthIsCorrect(stringThatNeedsLengthCheck){
+    if (stringThatNeedsLengthCheck.length == 6 || stringThatNeedsLengthCheck == 3 ){
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
+function checkIfHashtagIsNeeded(stringThatNeedsHashtagCheck){
+    if (stringThatNeedsHashtagCheck.charAt(0) == "#"){
+        console.log("String doesn't need hasthag")
+        return 0;
+    } else {
+        console.log("String needs hashtag")
+        return 1;
+    }
+}
+```
