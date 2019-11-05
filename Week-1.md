@@ -31,6 +31,9 @@ Ook heb ik op dinsdag mijn concept aan Cindy laten zien. Cindy leek benieuwd naa
 Ik heb ook een oefening gedaan omtrent het opschonen van data. Dit heb ik eerst erg object-oriented geschreven. De data die ik hiervoor gebruikte was de door studenten ingevulde survey resultaten van Datavis #2. Hier heb ik de vraag "Wat is je lievelingskleur? (hex code)" aangepakt. Hier stonden vooral veel hex codes zonder # in, maar ook plain text antwoorden als "Donkergrijs". Ik heb wat code geschreven die een # toevoegt waar het nodig is en antwoorden die niet in het HEX code format passen leeg maakt.
 
 Omdat ik deze code eerst met een object-oriented mindset had geschreven, was deze code behoorlijk lang.
+<details>
+  <summary>De object-oriented werkende code</summary>
+
 ```
 // Note that I had first copy-pasted the full list of answers and saved it as a string, this code is not here because it would make this codeblock 85 lines longer
 var favouriteColorArray = favouriteColorString.split('\n');
@@ -79,5 +82,7 @@ function checkIfHashtagIsNeeded(stringThatNeedsHashtagCheck){
     }
 }
 ```
+
+</details>
 
 Ik heb deze code, mede met hulp van Kris Kuiper, zo kort mogelijk herschreven waarbij ik een functional programming mindset had. Sommige delen hiervan kostten mij meer moeite om te begrijpen dan anderen.
