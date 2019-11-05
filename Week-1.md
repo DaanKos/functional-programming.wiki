@@ -23,3 +23,5 @@ Meer informatie over het concept kun je vinden op de concept pagina in deze wiki
 Aan het begin van de dinsdag heb ik nog even een kleine aanpassing gemaakt in het voorbeeld van hoe ik wil dat de visualisatie er uit komt te zien. In dit voorbeeld heb ik wat kleur toegevoegd, wat het visueel wat aantrekkelijker en speelser maakt.
 
 ![Aangepast conceptvoorbeeld](https://i.imgur.com/BmB3guS.png)
+
+Verder hebben we op dinsdag presentaties gehad over functional programming en de voordelen hiervan. Sinds ik codeer, ben ik eigenlijk altijd al **heel erg** object-oriented geweest in mijn JavaScript code. Toen ik tijdens deze presentatie hoorde dat de uiteindelijke code die ik oplever zo functioneel mogelijk moet zijn, gebaseerd op functional programming dus.
