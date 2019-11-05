@@ -32,7 +32,7 @@ Ik heb ook een oefening gedaan omtrent het opschonen van data. Dit heb ik eerst 
 
 Omdat ik deze code eerst met een object-oriented mindset had geschreven, was deze code behoorlijk lang.
 <details>
-  <summary>De object-oriented werkende code</summary>
+  <summary>### **De object-oriented werkende code**</summary>
 
 ```
 // Note that I had first copy-pasted the full list of answers and saved it as a string, this code is not here because it would make this codeblock 85 lines longer
