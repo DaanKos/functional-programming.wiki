@@ -24,4 +24,4 @@ Aan het begin van de dinsdag heb ik nog even een kleine aanpassing gemaakt in he
 
 ![Aangepast conceptvoorbeeld](https://i.imgur.com/BmB3guS.png)
 
-Verder hebben we op dinsdag presentaties gehad over functional programming en de voordelen hiervan. Sinds ik codeer, ben ik eigenlijk altijd al **heel erg** object-oriented geweest in mijn JavaScript code. Toen ik tijdens deze presentatie hoorde dat de uiteindelijke code die ik oplever zo functioneel mogelijk moet zijn, gebaseerd op functional programming dus.
+Verder hebben we op dinsdag presentaties gehad over functional programming en de voordelen hiervan. Sinds ik codeer, ben ik eigenlijk altijd al **heel erg** object-oriented geweest in mijn JavaScript code. Toen ik tijdens deze presentatie hoorde dat de uiteindelijke code die ik oplever zo functioneel mogelijk moet zijn, gebaseerd op functional programming dus. Ik denk dat dit een behoorlijke stap gaat zijn voor mij, dus ik vrees er wel een beetje voor dat ik langer doe over het schrijven van de code.
