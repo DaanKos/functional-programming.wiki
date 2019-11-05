@@ -164,6 +164,8 @@ function checkIfHashtagIsNeeded(stringThatNeedsHashtagCheck){
         return 1;
     }
 }
+
+addHashtags(favouriteColorArray);
 ```
 
 </details>
