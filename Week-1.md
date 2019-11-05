@@ -12,8 +12,14 @@ Ik vond het behoorlijk lastig om tot een concreet concept te komen.
 
 Uiteindelijk heb ik voor dit concept gekozen: Een wereldkaart waar per land/regio staat aangeven welk van de categorieen het meest voorkomt. Dit is later evt. uit te breiden door interactie toe te voegen waarin een specifieke tijdsperiode kan worden aangegeven voor deze data. 
 
-!![Conceptvoorbeeld](https://i.imgur.com/Gkgmqew.png)
+![Conceptvoorbeeld](https://i.imgur.com/Gkgmqew.png)
 
 _De gebruikte termen in dit voorbeeld zijn volledig willekeurig en zijn NIET gebaseerd op de data uit de database_
 
 Meer informatie over het concept kun je vinden op de concept pagina in deze wiki!
+
+## Dinsdag 5 november
+
+Aan het begin van de dinsdag heb ik nog even een kleine aanpassing gemaakt in het voorbeeld van hoe ik wil dat de visualisatie er uit komt te zien. In dit voorbeeld heb ik wat kleur toegevoegd, wat het visueel wat aantrekkelijker en speelser maakt.
+
+![Aangepast conceptvoorbeeld](https://i.imgur.com/BmB3guS.png)
