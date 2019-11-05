@@ -1,6 +1,6 @@
 # Concept
 
-![Conceptvoorbeeld](https://i.imgur.com/Gkgmqew.png)
+![Conceptvoorbeeld](https://i.imgur.com/BmB3guS.png)
 
 ## Mijn huidige concept
 Een wereldkaart waar per land/regio staat met tekst aangeven welk van de categorieën het meest voorkomt.
