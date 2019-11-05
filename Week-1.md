@@ -79,3 +79,5 @@ function checkIfHashtagIsNeeded(stringThatNeedsHashtagCheck){
     }
 }
 ```
+
+Ik heb deze code, mede met hulp van Kris Kuiper, zo kort mogelijk herschreven waarbij ik een functional programming mindset had. Sommige delen hiervan kostten mij meer moeite om te begrijpen dan anderen.
