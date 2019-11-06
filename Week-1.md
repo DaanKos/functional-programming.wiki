@@ -173,7 +173,7 @@ addHashtags(favouriteColorArray);
 Daarna ben ik begonnen met het herschrijven van de code met een functional programming mindset. Op dinsdag ben ik tot deze code gekomen, hier wil ik woensdag evt. nog even mee verder gaan.
 
 <details>
-   <summary>De functional programming werkende code (click me!)</summary>
+   <summary>De functional programming werkende code (v1) (click me!)</summary>
 
 ```
 var favouriteColorString = `#306B6D
@@ -297,3 +297,7 @@ addHashtags(favouriteColorArray);
 ```
 
 </details>
+
+Aan het eind van de dag heeft Laurens nog een presentatie gegeven over het opschonen van data binnen d3 en wat voor mogelijkheden je daarmee hebt. Het was al wat laat, dus ik heb niet alles even goed kunnen volgen. Ik ben benieuwd wat ik allemaal zou kunnen maken met d3, maar ben voor nu vooral bezorgd om mijn concept en het ophalen van de benodigde data ervan. Ik ga morgen (woensdag) aan Ivo vragen of het mogelijk is om de benodigde data op te halen, anders moet ik overgaan op een ander concept.
+
+## Woensdag 6 november
