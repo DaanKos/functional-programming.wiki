@@ -412,7 +412,7 @@ function removeWhiteSpace(stringThatNeedsWhiteSpaceRemoved){
 }
 
 function checkIfStringLengthIsCorrect(stringThatNeedsLengthCheck){
-    return (stringThatNeedsLengthCheck.length === 3 || stringThatNeedsLengthCheck === 6)
+    return (stringThatNeedsLengthCheck.length == 3 || stringThatNeedsLengthCheck.length == 6)
 }
 
 function checkIfHashtagIsNeeded(stringThatNeedsHashtagCheck){
@@ -422,3 +422,9 @@ function checkIfHashtagIsNeeded(stringThatNeedsHashtagCheck){
 addHashtags(favouriteColorArray);
 ```
 </details>
+
+Ook heeft Ivo mij geholpen met het bedenken van een manier waarop ik de benodigde data op kan halen uit de database. Het duurde even voordat we een oplossing hadden, maar uiteindelijk heeft Ivo een manier bedacht;
+
+Ik haal voor iedere categorie binnen de database op hoeveel items ieder land heeft binnen deze categorie. Dit gebeurt server side. Om de gehele collectie te kunnen pakken, moet ik dus 17(!) sparql requests doen. Wanneer ik al deze data heb, moet ik per land alle aantallen per categorie met elkaar gaan vergelijken om er zo achter te komen welke categorie de meeste items bevat en dus de meestvoorkomende categorie is.
+
+Ik weet niet of dit problemen op gaat leveren, het feit dat ik 17 requests moet uitvoeren.
