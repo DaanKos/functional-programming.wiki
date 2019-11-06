@@ -173,7 +173,7 @@ addHashtags(favouriteColorArray);
 Daarna ben ik begonnen met het herschrijven van de code met een functional programming mindset. Op dinsdag ben ik tot deze code gekomen, hier wil ik woensdag evt. nog even mee verder gaan.
 
 <details>
-   <summary>De functional programming werkende code (v1) (click me!)</summary>
+   <summary>De eerste stap richting functional programming werkende code (v1) (click me!)</summary>
 
 ```
 var favouriteColorString = `#306B6D
