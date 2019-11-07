@@ -481,3 +481,8 @@ _De opgehaalde data geeft alleen de labels van de subcategorieen, en niet van de
 Op deze manier zou ik een nieuwe, temporary array maken waar per land zichtbaar is hoeveel items er onder de mainCategory vallen. Ik tel dus alle waardes waarbij het landLabel gelijk is (per land dus) bij elkaar op, waardoor ik weet hoeveel items een land heeft onder bijv. de categorie "Wapens".
 
 Morgen wil ik een oplossing bedenken voor hetgene wat ik eigenlijk echt wil weten, welke categorie de meeste objecten heeft, per land.
+
+## Donderdag 7 november
+Op donderdag was ik ziek en ben ik thuis gebleven. Ik heb op donderdag dus helaas weinig kunnen doen. Wel heb ik nog het een en ander geprobeerd met mijn code, maar ik kon me slecht concentreren.
+
+Bij het verwerken van de opgehaalde data loop ik tegen wat problemen aan. Ik weet vrij zeker dat hier oplossingen voor zijn, maar ik moet er even met een helder hoofd naar kijken en dat lukt op dit moment niet. Ik hoop dat ik hier op vrijdag uit ga komen.
