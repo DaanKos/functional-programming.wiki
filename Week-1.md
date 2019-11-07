@@ -428,3 +428,54 @@ Ook heeft Ivo mij geholpen met het bedenken van een manier waarop ik de benodigd
 Ik haal voor iedere categorie binnen de database op hoeveel items ieder land heeft binnen deze categorie. Dit gebeurt server side. Om de gehele collectie te kunnen pakken, moet ik dus 17(!) sparql requests doen. Wanneer ik al deze data heb, moet ik per land alle aantallen per categorie met elkaar gaan vergelijken om er zo achter te komen welke categorie de meeste items bevat en dus de meestvoorkomende categorie is.
 
 Ik weet niet of dit problemen op gaat leveren, het feit dat ik 17 requests moet uitvoeren.
+
+<details>
+<summary>De sparql query op dit moment</summary>
+
+```
+#+ summary: Wapens query - haalt alle aantallen van de wapens subcategorieen op per land
+    PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+    PREFIX gn: <http://www.geonames.org/ontology#>
+    PREFIX dc: <http://purl.org/dc/elements/1.1/>
+    PREFIX dct: <http://purl.org/dc/terms/>
+    PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+    PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+    PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+    # tel aantallen per land
+    SELECT ?subcategorie ?subcategorieLabel ?landLabel (COUNT(?cho) AS ?choCount) WHERE {
+    # haal van een term in de thesaurus de subcategorieen op
+    <https://hdl.handle.net/20.500.11840/termmaster2091> skos:narrower* ?subcategorie .
+    # haal de objecten van deze subcategorieen en de plaats
+    ?cho edm:isRelatedTo ?subcategorie .
+    ?cho dct:spatial ?plaats .
+    ?subcategorie skos:prefLabel ?subcategorieLabel .
+    # haal het landLabel op van de plaats
+    ?plaats skos:exactMatch/gn:parentCountry ?land .
+    ?land gn:name ?landLabel .
+    }
+    GROUP BY ?subcategorie ?landLabel ?subcategorieLabel
+    ORDER BY DESC(?choCount)
+    LIMIT 1000
+```
+
+</details>
+
+Om uit een andere categorie de object aantallen op te halen, moet ik in ```<https://hdl.handle.net/20.500.11840/termmaster2091> skos:narrower* ?subcategorie .```  de termmaster aanpassen.
+
+Op donderdag wil ik verder werken aan het verwerken van de data die ik met deze query ophaal. Ik moet namelijk best nog wat doen met de opgehaalde data om het bruikbaar te maken.
+
+Ik heb, om het voor mezelf allemaal op een rijtje te krijgen, opgeschreven wat de stappen zijn die de data moet doorlopen:
+
+**Start loop**
+
+1. Voeg mainCategory toe aan ieder item in de array
+
+_De opgehaalde data geeft alleen de labels van de subcategorieen, en niet van de hoofdcategorie die om de subcategorieen heen zit. Ik heb met Ivo besproken of dit anders kon, maar hij dacht dat het verstandiger is om de subcategorieen op te halen. In de toekomst kan ik deze stap misschien nog in de SPARQL query verwerken, maar voor nu is dit de eerste stap die ik neem_
+
+2. Check of er al een object in de temporary array is die hetzelfde landlabel heeft als het huidige item in de loop
+
+3. Antwoord op 2 is nee? Maak object in temporary array aan met hetzelfde landlabel en choCount als het huidige item in de loop
+
+4. Antwoord op 3 is ja? Zoek het object met hetzelfde landlabel, pak daarvan de choCount. Voeg de choCount value van het huidige item in de loop toe aan de choCount value van het object met hetzelfde landlabel in de temporary array. Zet het resultaat van deze berekening als choCount value bij het object in de temporary array.
+
+Op deze manier zou ik een nieuwe, temporary array maken waar per land zichtbaar is hoeveel items er onder de mainCategory vallen. Ik tel dus alle waardes waarbij het landLabel gelijk is (per land dus) bij elkaar op, waardoor ik weet hoeveel items een land heeft onder bijv. de categorie "Wapens".
