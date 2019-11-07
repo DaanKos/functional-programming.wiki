@@ -479,3 +479,5 @@ _De opgehaalde data geeft alleen de labels van de subcategorieen, en niet van de
 4. Antwoord op 3 is ja? Zoek het object met hetzelfde landlabel, pak daarvan de choCount. Voeg de choCount value van het huidige item in de loop toe aan de choCount value van het object met hetzelfde landlabel in de temporary array. Zet het resultaat van deze berekening als choCount value bij het object in de temporary array.
 
 Op deze manier zou ik een nieuwe, temporary array maken waar per land zichtbaar is hoeveel items er onder de mainCategory vallen. Ik tel dus alle waardes waarbij het landLabel gelijk is (per land dus) bij elkaar op, waardoor ik weet hoeveel items een land heeft onder bijv. de categorie "Wapens".
+
+Morgen wil ik een oplossing bedenken voor hetgene wat ik eigenlijk echt wil weten, welke categorie de meeste objecten heeft, per land.
