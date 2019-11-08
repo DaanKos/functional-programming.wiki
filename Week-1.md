@@ -462,6 +462,8 @@ Ik weet niet of dit problemen op gaat leveren, het feit dat ik 19 requests moet 
 
 Om uit een andere categorie de object aantallen op te halen, moet ik in ```<https://hdl.handle.net/20.500.11840/termmaster2091> skos:narrower* ?subcategorie .```  de termmaster aanpassen.
 
+Ik heb direct een [SPARQL query](https://github.com/DaanKos/functional-programming/wiki/SPARQL-query) pagina in m'n wiki aangemaakt om de query in stappen op te delen om het duidelijk te houden voor mezelf.
+
 Op donderdag wil ik verder werken aan het verwerken van de data die ik met deze query ophaal. Ik moet namelijk best nog wat doen met de opgehaalde data om het bruikbaar te maken.
 
 Ik heb, om het voor mezelf allemaal op een rijtje te krijgen, opgeschreven wat de stappen zijn die de data moet doorlopen:
