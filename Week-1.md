@@ -488,3 +488,18 @@ Morgen wil ik een oplossing bedenken voor hetgene wat ik eigenlijk echt wil wete
 Op donderdag was ik ziek en ben ik thuis gebleven. Ik heb op donderdag dus helaas weinig kunnen doen. Wel heb ik nog het een en ander geprobeerd met mijn code, maar ik kon me slecht concentreren.
 
 Bij het verwerken van de opgehaalde data loop ik tegen wat problemen aan. Ik weet vrij zeker dat hier oplossingen voor zijn, maar ik moet er even met een helder hoofd naar kijken en dat lukt op dit moment niet. Ik hoop dat ik hier op vrijdag uit ga komen.
+
+## Vrijdag 8 november
+Op vrijdag ben ik direct verder gegaan met waar ik gebleven was. In de ochtend heeft Kris Kuiper mij geholpen met het opzetten van een goede code structuur, ik neigde weer wat richting object-oriented programming te gaan in mijn code, wat natuurlijk niet de bedoeling is.
+
+Een goede eerste stap die ik nu neem in mijn code is het verwerken van de opgehaalde data in nieuwe JavaScript objecten met een makkelijker werkbare structuur.
+
+Opgehaalde data
+![Opgehaalde data eerst](https://i.imgur.com/iyJ2y8K.png)
+
+Data in nieuwe structuur
+![Opgehaalde data na verwerken](https://i.imgur.com/FY6w006.png)
+
+Op deze manier versimpel ik de data waar ik mee aan de slag ga, zo is het aantal objecten nu een nummer en bevatten de objecten alleen de data die ik ook echt gebruik.
+
+Ook heb ik op vrijdag een check-up gehad bij Laurens/Danny.
