@@ -11,4 +11,6 @@ Ik heb dit aangepakt door eerst heel erg object-oriented JavaScript code te schr
 
 Na deze oefening heb ik het gevoel dat ik Functional Programming een stuk beter begrijp. De voordelen van Functional Programming zijn erg duidelijk, het don't repeat yourself principe is erg sterk. Bij Functional Programming schrijf je functies die je vaker kunt en moet kunnen gebruiken. Door met zo'n mindset aan het werk te gaan, denk je beter na over wat je code nou precies moet doen en hoe je dat punt bereikt.
 
+Bij Functional Programming is het belangrijk dat de het proces dat de input doorloopt om een output te geven, geen aanpassingen maakt aan dingen buiten dit proces. Je maakt dus geen variabelen aan **buiten** een functie die je daarna met de functie gaat aanpassen, en dus ook aangepast blijven na het proces. Je wilt dus geen globale variabelen gebruiken.
+
 Wel vind ik het nog lastig om alle functies die in ES6 gebakken zitten te begrijpen en in hun volle potentie te gebruiken, maar hier maak ik wel grote sprongen in. Vooral Kris Kuiper heeft me hier goed bij geholpen.
