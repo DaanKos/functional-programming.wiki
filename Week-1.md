@@ -500,6 +500,27 @@ Opgehaalde data
 Data in nieuwe structuur
 ![Opgehaalde data na verwerken](https://i.imgur.com/FY6w006.png)
 
+<details>
+<summary>Om dit te verwerkelijken gebruik ik deze code (click me!)</summary>
+
+```
+export default function(mainCategory, results) {
+    return results
+        .map(result => {
+            return {
+                mainCategory,
+                subCategory: result.subcategorieLabel.value,
+                landLabel: result.landLabel.value,
+                objectCount: Number(result.choCount.value)
+            }
+        })
+}
+```
+
+</details>
+
+Hierbij is mainCategory een waarde die je zelf mee moet geven, dit verschilt per SPARQL query.
+
 Op deze manier versimpel ik de data waar ik mee aan de slag ga, zo is het aantal objecten nu een nummer en bevatten de objecten alleen de data die ik ook echt gebruik.
 
 Ook heb ik op vrijdag een check-up gehad bij Laurens/Danny.
