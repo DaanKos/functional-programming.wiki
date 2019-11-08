@@ -65,7 +65,7 @@ Hier geef ik aan dat ik het aantal objecten per subcategorie per land wil ophale
 <https://hdl.handle.net/20.500.11840/termmaster2091> skos:narrower* ?subcategorie .
 ```
 
-In dit stukje code specificeer ik de hoofdcategorie van waarvan ik de subcategorieën wil gebruiken. Voor de 19 verschillende SPARQL query's is ````<https://hdl.handle.net/20.500.11840/termmaster2091>``` het enige stukje code dat veranderd per query.
+In dit stukje code specificeer ik de hoofdcategorie van waarvan ik de subcategorieën wil gebruiken. Voor de 19 verschillende SPARQL query's is ```<https://hdl.handle.net/20.500.11840/termmaster2091>``` het enige stukje code dat veranderd per query.
 
 ***
 
