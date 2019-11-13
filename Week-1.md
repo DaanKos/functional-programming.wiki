@@ -523,4 +523,36 @@ Hierbij is mainCategory een waarde die je zelf mee moet geven, dit verschilt per
 
 Op deze manier versimpel ik de data waar ik mee aan de slag ga, zo is het aantal objecten nu een nummer en bevatten de objecten alleen de data die ik ook echt gebruik.
 
-Ook heb ik op vrijdag een check-up gehad bij Laurens/Danny.
+Ook heb, samen met Kris Kuiper, een functie geschreven waarbij ik een nieuwe array met een nieuw format creëer. In deze array worden alle objectCount's van de subcategorieën bij elkaar opgeteld per land. Zo kom ik er achter wat de objectCount van de hoofdcategorie is, per land.
+
+<details>
+<summary>De code waar de data wordt vergeleken en een nieuwe array wordt aangemaakt (click me!)</summary>
+
+```
+.reduce((newItems, currentItem) => {
+            // Is there an item that has a country property that's equal to the current item country property?
+            const foundItem = newItems.find(item => item.country === currentItem.countryLabel)
+
+            // If the country doesn't exist in the new item array, create it as a new object with the necessary properties
+            if (!foundItem) {
+                const newItem = {
+                    country: currentItem.countryLabel,
+                    mainCategory: currentItem.mainCategory,
+                    objectCountTotal: currentItem.objectCount
+                }
+
+                // Push the new item to the newItems array
+                newItems.push(newItem)
+            } else {
+                // If the country does exist in the new item array, add current item objectCount to objectCountTotal of that item
+                foundItem.objectCountTotal = foundItem.objectCountTotal + currentItem.objectCount
+            }
+
+            // Return newItems array
+            return newItems
+		}, []
+```
+
+</details>
+
+Ook heb ik op vrijdag een check-up gehad bij Laurens. Hij zei dat ik goed op weg was, en mijn huidige concept uitdagend genoeg is voor mij. Dit was natuurlijk fijn om te horen.
