@@ -495,10 +495,20 @@ Op vrijdag ben ik direct verder gegaan met waar ik gebleven was. In de ochtend h
 Een goede eerste stap die ik nu neem in mijn code is het verwerken van de opgehaalde data in nieuwe JavaScript objecten met een makkelijker werkbare structuur.
 
 Opgehaalde data
-![Opgehaalde data eerst](https://i.imgur.com/iyJ2y8K.png)
+```
+choCount: Object { type: "typed-literal", datatype: "http://www.w3.org/2001/XMLSchema#integer", value: "14120" }
+landLabel: Object { type: "literal", value: "Indonesia" }
+subcategorie: Object { type: "uri", value: "https://hdl.handle.net/20.500.11840/termmaster1840" }
+subcategorieLabel: Object { type: "literal", value: "werpwapens, projectielen, vuurwapens en accessoires" }
+```
 
 Data in nieuwe structuur
-![Opgehaalde data na verwerken](https://i.imgur.com/FY6w006.png)
+```
+landLabel: "Indonesia"
+mainCategory: mainWapens
+objectCount: 14120
+subCategory: "werpwapens, projectielen, vuurwapens en accessoires"
+```
 
 <details>
 <summary>Om dit te verwerkelijken gebruik ik deze code (click me!)</summary>
