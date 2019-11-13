@@ -13,7 +13,7 @@ Op deze pagina zal ik mijn SPARQL query toe lichten.
 
 ## De query
 De SPARQL query die ik in mijn applicatie gebruik is als volgt:
-```
+```javascript
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX gn: <http://www.geonames.org/ontology#>
 PREFIX dc: <http://purl.org/dc/elements/1.1/>
@@ -39,7 +39,7 @@ LIMIT 1000
 
 ## Breakdown
 
-```
+```javascript
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX gn: <http://www.geonames.org/ontology#>
 PREFIX dc: <http://purl.org/dc/elements/1.1/>
@@ -53,7 +53,7 @@ Hier worden prefixes vastgesteld, deze prefixes zijn aangeleverd door Ivo en zor
 
 ***
 
-```
+```javascript
 SELECT ?subcategorie ?subcategorieLabel ?landLabel (COUNT(?cho) AS ?choCount) WHERE {
 ```
 
@@ -61,7 +61,7 @@ Hier geef ik aan dat ik het aantal objecten per subcategorie per land wil ophale
 
 ***
 
-```
+```javascript
 <https://hdl.handle.net/20.500.11840/termmaster2091> skos:narrower* ?subcategorie .
 ```
 
@@ -69,7 +69,7 @@ In dit stukje code specificeer ik de hoofdcategorie van waarvan ik de subcategor
 
 ***
 
-```
+```javascript
 ?cho edm:isRelatedTo ?subcategorie .
 ?cho dct:spatial ?plaats .
 ?subcategorie skos:prefLabel ?subcategorieLabel .
@@ -79,7 +79,7 @@ Hier haal ik de objecten op van deze subcategorie en plaats.
 
 ***
 
-```
+```javascript
 ?plaats skos:exactMatch/gn:parentCountry ?land .
 ?land gn:name ?landLabel .
 ```
@@ -88,7 +88,7 @@ Hier haal ik het land label op van de plaats.
 
 ***
 
-```
+```javascript
 GROUP BY ?subcategorie ?landLabel ?subcategorieLabel
 ORDER BY DESC(?choCount)
 LIMIT 1000
