@@ -34,7 +34,7 @@ Omdat ik deze code eerst met een object-oriented mindset had geschreven, was dez
 <details>
   <summary>De object-oriented werkende code (click me!)</summary>
 
-```
+```javascript
 var favouriteColorString = `#306B6D
 turqoise
 #FFD733
@@ -175,7 +175,7 @@ Daarna ben ik begonnen met het herschrijven van de code met een functional progr
 <details>
    <summary>De eerste stap richting functional programming werkende code (v1) (click me!)</summary>
 
-```
+```javascript
 var favouriteColorString = `#306B6D
 turqoise
 #FFD733
@@ -307,7 +307,7 @@ Op woensdag begon ik waar ik dinsdag mee eindigde, het herschrijven van mijn cod
 <details>
 <summary>De tweede stap richting functional programming werkende code (v2) (click me!) </summary>
 
-```
+```javascript
 const favouriteColorString = `#306B6D
 turqoise
 #FFD733
@@ -432,7 +432,7 @@ Ik weet niet of dit problemen op gaat leveren, het feit dat ik 19 requests moet 
 <details>
 <summary>De sparql query op dit moment</summary>
 
-```
+```javascript
 #+ summary: Wapens query - haalt alle aantallen van de wapens subcategorieen op per land
     PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
     PREFIX gn: <http://www.geonames.org/ontology#>
@@ -495,7 +495,7 @@ Op vrijdag ben ik direct verder gegaan met waar ik gebleven was. In de ochtend h
 Een goede eerste stap die ik nu neem in mijn code is het verwerken van de opgehaalde data in nieuwe JavaScript objecten met een makkelijker werkbare structuur.
 
 Opgehaalde data
-```
+```javascript
 choCount: Object { type: "typed-literal", datatype: "http://www.w3.org/2001/XMLSchema#integer", value: "14120" }
 landLabel: Object { type: "literal", value: "Indonesia" }
 subcategorie: Object { type: "uri", value: "https://hdl.handle.net/20.500.11840/termmaster1840" }
@@ -503,7 +503,7 @@ subcategorieLabel: Object { type: "literal", value: "werpwapens, projectielen, v
 ```
 
 Data in nieuwe structuur
-```
+```javascript
 landLabel: "Indonesia"
 mainCategory: mainWapens
 objectCount: 14120
@@ -513,7 +513,7 @@ subCategory: "werpwapens, projectielen, vuurwapens en accessoires"
 <details>
 <summary>Om dit te verwerkelijken gebruik ik deze code (click me!)</summary>
 
-```
+```javascript
 export default function(mainCategory, results) {
     return results
         .map(result => {
@@ -538,7 +538,7 @@ Ook heb, samen met Kris Kuiper, een functie geschreven waarbij ik een nieuwe arr
 <details>
 <summary>De code waar de data wordt vergeleken en een nieuwe array wordt aangemaakt (click me!)</summary>
 
-```
+```javascript
 .reduce((newItems, currentItem) => {
             // Is there an item that has a country property that's equal to the current item country property?
             const foundItem = newItems.find(item => item.country === currentItem.countryLabel)
