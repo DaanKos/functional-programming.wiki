@@ -15,3 +15,5 @@ Ik heb een poging gedaan om toch wat aan de slag te gaan maar ik kon mij niet co
 Op woensdag ben ik wel weer richting Leiden gegaan.
 
 In de trein richting Leiden heb ik mijn de feedback van Laurens op mijn wiki nog even verwerkt, en heb ik mijn wiki (bijna) up-to-date gemaakt.
+
+Ik heb op woensdag, naar aanleiding van de voorbeelden die Laurens liet zien, ook de geonames link van de landen in mijn SPARQL query opgenomen.
