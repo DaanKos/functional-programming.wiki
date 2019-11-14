@@ -9,6 +9,8 @@ Een wereldkaart waar per land met tekst staat aangeven welk van de hoofdcategori
 Door een wereldkaart te gebruiken kom je zo in een oogopslag meer te weten over de volledige collectie van het NMVW.
 Dit is visueel makkelijk te begrijpen, er hoeft geen legenda o.i.d. te worden bekeken om de visualisatie te kunnen begrijpen.
 
+[Check hier een simpel prototype van dit concept in Figma.](https://www.figma.com/proto/qPvl7DI5mkYJKq6HWIJA9W/Voorbeeld-voor-presentatie?node-id=1%3A2&scaling=contain)
+
 ## Een volgende stap in het concept
 Bij een vervolgstap in mijn concept zou ik graag functionaliteit toevoegen.
 Hierbij zou de gebruiker zelf een periode aan kunnen geven (bijv. 1800-1900) waarna de visualisatie zich daar op aanpast.
