@@ -6,7 +6,7 @@ Tijdens de eerste week die ik aan dit project hebt gewerkt, heb ik mijn opgedane
 
 Samen met Ivo heb ik een SPARQL query opgezet.
 
-Ik haal voor iedere categorie binnen de database op hoeveel items ieder land heeft binnen deze categorie. Dit gebeurt server side. Om de gehele collectie te kunnen pakken, moet ik dus 19(!) sparql requests doen. Wanneer ik al deze data heb, moet ik per land alle aantallen per categorie met elkaar gaan vergelijken om er zo achter te komen welke categorie de meeste items bevat en dus de meestvoorkomende categorie is.
+Ik haal voor iedere hoofdcategorie binnen de database op hoeveel items ieder land heeft binnen de subcategorieën bij deze hoofdcategorie. Van ieder land haal ik ook de geonames link + lat en long op. Helaas kan ik niet in een keer ophalen hoeveel items ieder land per hoofdcategorie heeft, dit moet ik zelf gaan uitzoeken door de data op te schonen met JavaScript. Om de gehele collectie te kunnen pakken, moet ik dus 19(!) sparql requests doen. Wanneer ik al deze data heb, moet ik per land alle aantallen per subcategorie bij elkaar optellen zodat ik weet hoeveel items er bij ieder land in de hoofdcategorie vallen. Wanneer ik dit bij alle 19 hoofdcategorieën heb gedaan, moet ik deze resultaten met elkaar vergelijken. Hierbij kijk ik per land naar het aantal objecten dat onder een hoofdcategorie valt. De hoofdcategorie met de meeste objecten is dan de meest voorkomende categorie in dit land.
 
 Op deze pagina zal ik mijn SPARQL query toe lichten.
 
