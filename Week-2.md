@@ -43,3 +43,40 @@ Aan het eind van de dag had ik wel eindelijk de data die ik hoopte te krijgen, d
 
 ## Donderdag 14 november
 Op donderdag ben ik in de trein richting Leiden alvast aan de slag gegaan met het up to date maken van mijn wiki.
+
+Ik ben op donderdag eindelijk aan de slag gegaan met d3. Een van mijn eerst experimenten was het verwerken van mijn opgeschoonde data in een visualisatie. De visualisatie die hieruit voort kwam was niet mooi, sommige dingen waren niet zichtbaar in de window. Maar het belangrijkste voor mij was dat ik zag dat er elementen werden aangemaakt op basis van de data die ik gaf, en de inhoud daarvan ook gebaseerd was op de data.
+
+De code die ik voor dit experiment heb gebruikt komt van [een voorbeeld van Laurens](https://beta.vizhub.com/Razpudding/5ec6296c16c04227bf92a817d6ba4595), ik heb hier een paar dingen aan aangepast zodat het pastte bij mijn wensen, maar de code is grotendeels gelijk gebleven.
+
+<details>
+<summary>De code van het eerste d3 experiment (click me!)</summary>
+
+```javascript
+const svg = d3.select('svg').attr('width','2000px')
+
+drawMap(result)
+    
+
+function drawMap(data){
+   console.log("drawmap called with elements", data.length)
+   var text = svg.selectAll("text")
+     .data(data)
+     .enter()
+     .append("text")
+      
+var textLabels = text
+  .text(d => d.country)
+      
+  let circles = svg.selectAll(".dot")
+     .data(data)
+     .enter()
+     .append("circle")
+       .attr("class", "dot")
+       .attr("r", 8.5)
+       .attr("cx", function(d,i){ console.log(d,i); return i * 20})
+       .attr("cy", 35)
+       .attr("fill", d => d.eyeColor)
+}
+```
+
+</details>
