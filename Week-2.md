@@ -17,3 +17,29 @@ Op woensdag ben ik wel weer richting Leiden gegaan.
 In de trein richting Leiden heb ik mijn de feedback van Laurens op mijn wiki nog even verwerkt, en heb ik mijn wiki (bijna) up-to-date gemaakt.
 
 Ik heb op woensdag, naar aanleiding van de voorbeelden die Laurens liet zien, ook de geonames link van de landen in mijn SPARQL query opgenomen.
+
+De woensdag stond vooral in het teken van het afronden van mijn data clean up. Op de vrijdag in week 1 eindigde ik met 19 verschillende array's waarin ik per land kon zien hoeveel objecten er onder een mainCategory vallen. Deze data is al interessant, maar hiermee kan ik nog niet de visualisatie maken die ik voor ogen heb.
+
+Ik liep best wel wat achter op de rest omdat ik op maandag en dinsdag weinig heb kunnen doen.
+
+Ik vond het erg lastig, ik liep tegen veel async problemen aan en moest aan de slag gaan met promises. In principe had ik de logica wel redelijk in mijn hoofd, maar het vertalen naar code ging lastig. Ik was nog niet helemaal fit, dus ik heb veel hulp gezocht bij klasgenoten, Robert en Laurens.
+
+Ik kan hier nu alle niet werkende experimenten opschrijven, maar dan ben ik morgen nog bezig.
+
+Toen het opschoon patroon vrijwel af was, kwam ik erachter dat er een manier was waarop ik de lat en long van een parentCountry kan vinden. Het hebben van lat en long data is erg handig voor wanneer ik in d3 ga werken. Het ophalen van de lat en long was erg simpel.
+```javascript
+?cho dct:spatial ?plaats .
+?plaats skos:exactMatch/gn:parentCountry ?land .
+?land wgs84:lat ?lat .
+?land wgs84:long ?long .
+```
+
+Voor de uiteindelijke, volledige SPARQL query kun je de [SPARQL query](https://github.com/DaanKos/functional-programming/wiki/SPARQL-query) pagina bekijken.
+
+De uiteindelijke, volledig werkende code is te vinden op de [data ophalen en verwerken](https://github.com/DaanKos/functional-programming/wiki/Data-ophalen-en-verwerken) pagina in deze wiki.
+
+Aan het eind van de dag had ik wel eindelijk de data die ik hoopte te krijgen, dus ik kan op donderdag eindelijk aan de slag met d3.
+
+
+## Donderdag 14 november
+Op donderdag ben ik in de trein richting Leiden alvast aan de slag gegaan met het up to date maken van mijn wiki.
