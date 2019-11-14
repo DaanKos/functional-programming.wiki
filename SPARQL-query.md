@@ -21,17 +21,18 @@ PREFIX dct: <http://purl.org/dc/terms/>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX edm: <http://www.europeana.eu/schemas/edm/>
 PREFIX foaf: <http://xmlns.com/foaf/0.1/>
-SELECT ?subcategorie ?subcategorieLabel ?landLabel (COUNT(?cho) AS ?choCount) WHERE {
-<https://hdl.handle.net/20.500.11840/termmaster2091> skos:narrower* ?subcategorie .
-# haal de objecten van deze subcategorieen en de plaats
+PREFIX wgs84: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+SELECT ?subcategorie ?subcategorieLabel ?lat ?long ?land ?landLabel (COUNT(?cho) AS ?choCount) WHERE {
+<https://hdl.handle.net/20.500.11840/termmaster${termMasterId}> skos:narrower* ?subcategorie .
 ?cho edm:isRelatedTo ?subcategorie .
 ?cho dct:spatial ?plaats .
 ?subcategorie skos:prefLabel ?subcategorieLabel .
-# haal het landLabel op van de plaats
 ?plaats skos:exactMatch/gn:parentCountry ?land .
+?land wgs84:lat ?lat .
+?land wgs84:long ?long .
 ?land gn:name ?landLabel .
 }
-GROUP BY ?subcategorie ?landLabel ?subcategorieLabel
+GROUP BY ?lat ?long ?land ?subcategorie ?landLabel ?subcategorieLabel
 ORDER BY DESC(?choCount)
 LIMIT 1000
 ```
@@ -47,6 +48,7 @@ PREFIX dct: <http://purl.org/dc/terms/>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX edm: <http://www.europeana.eu/schemas/edm/>
 PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX wgs84: <http://www.w3.org/2003/01/geo/wgs84_pos#>
 ```
 
 Hier worden prefixes vastgesteld, deze prefixes zijn aangeleverd door Ivo en zorgen ervoor dat ik mijn query op een overzichtelijke manier kan samenstellen.
@@ -54,7 +56,7 @@ Hier worden prefixes vastgesteld, deze prefixes zijn aangeleverd door Ivo en zor
 ***
 
 ```javascript
-SELECT ?subcategorie ?subcategorieLabel ?landLabel (COUNT(?cho) AS ?choCount) WHERE {
+SELECT ?subcategorie ?subcategorieLabel ?lat ?long ?land ?landLabel (COUNT(?cho) AS ?choCount) WHERE {
 ```
 
 Hier geef ik aan dat ik het aantal objecten per subcategorie per land wil ophalen. Verder geef ik mee welke properties ik in de rest van de query wil gebruiken.
@@ -62,10 +64,10 @@ Hier geef ik aan dat ik het aantal objecten per subcategorie per land wil ophale
 ***
 
 ```javascript
-<https://hdl.handle.net/20.500.11840/termmaster2091> skos:narrower* ?subcategorie .
+<https://hdl.handle.net/20.500.11840/termmaster${termMasterId}> skos:narrower* ?subcategorie .
 ```
 
-In dit stukje code specificeer ik de hoofdcategorie van waarvan ik de subcategorieën wil gebruiken. Voor de 19 verschillende SPARQL query's is ```<https://hdl.handle.net/20.500.11840/termmaster2091>``` het enige stukje code dat veranderd per query.
+In dit stukje code specificeer ik de hoofdcategorie van waarvan ik de subcategorieën wil gebruiken. Voor de 19 verschillende SPARQL query's is ```${termMasterId}``` het enige stukje code dat bij iedere query anders is. Ik heb een array gemaakt waarin ik alle termMasterId's heb gespecificeerd, ik loop door alle objecten in deze array heen met deze query, waardoor ik dus 19 verschillende queries uitvoer.
 
 ***
 
@@ -81,15 +83,17 @@ Hier haal ik de objecten op van deze subcategorie en plaats.
 
 ```javascript
 ?plaats skos:exactMatch/gn:parentCountry ?land .
+?land wgs84:lat ?lat .
+?land wgs84:long ?long .
 ?land gn:name ?landLabel .
 ```
 
-Hier haal ik het land label op van de plaats.
+Hier specificeer ik dat ik de parentCountry van de objecten wil hebben, waar dus alleen landen uit voort komen. Daarna geef ik aan dat ik van dit land de lat en long wil hebben, en het label dat bij dit land hoort.
 
 ***
 
 ```javascript
-GROUP BY ?subcategorie ?landLabel ?subcategorieLabel
+GROUP BY ?lat ?long ?land ?subcategorie ?landLabel ?subcategorieLabel
 ORDER BY DESC(?choCount)
 LIMIT 1000
 ```
