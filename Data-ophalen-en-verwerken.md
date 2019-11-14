@@ -94,7 +94,7 @@ Ik heb mijn code in modules opgedeeld, zo houdt ik het overzichtelijk en zijn de
 ## PROCES - 1: runQuery's
 Ik run deze functie voor iedere query die ik uitvoer. Hierin wordt de data opgehaald en loopt het door een eerste opschoningspatroon.
 
-```
+```javascript
 import formatData from "./formatData";
 import queryCollection from "./queryCollection";
 
@@ -205,57 +205,78 @@ export default function(mainCategory, results) {
 }
 ```
 
-## De opgehaalde data verwerken
-De volgende stap in de runQuery is het verwerken van de opgehaalde data. Hier gebruik ik de formatData functie voor. _De volgende stap op deze pagina gaat in op wat formatData doet._
+## PROCES - 2: combineArrays
+Stap 2 in het proces is het combineren van de resulterende arrays van stap 1 in het proces, wat ik met deze functie doe.
 
-```
-let results = json.results.bindings;
-console.log("Following array is based on: ", mainCategory);
-console.log(formatData(mainCategory, results))
-```
+```javascript
+import runQuery from "./runQuery";
+import categoryArray from "./categoryArray";
 
-## formatData
-In deze stap zet ik de opgehaalde data eerst om naar een format waar ik wat beter mee kan werken, en waar alleen de noodzakelijke dingen van de opgehaalde data in staan.
-
-Daarna loop ik door de array met objecten heen. Er wordt gekeken of er al een object met hetzelfde landlabel in de nieuwe array bestaat. Bestaat deze niet? Dan wordt deze aangemaakt met de benodigde properties. Bestaat deze wel? Dan wordt de objectCountTotal waarde van dit object in de nieuwe array gepakt en wordt de objectCount value van het huidige object daarbij opgeteld.
-
-```
-export default function(mainCategory, results) {
-    return results
-        .map(result => {
-            return {
-                mainCategory,
-                subCategory: result.subcategorieLabel.value,
-                countryLabel: result.landLabel.value,
-                objectCount: Number(result.choCount.value)
-            }
-        }).reduce((newItems, currentItem) => {
-            // Is there an item that has a country property that's equal to the current item country property?
-            const foundItem = newItems.find(item => item.country === currentItem.countryLabel)
-
-            // If the country doesn't exist in the new item array, create it as a new object with the necessary properties
-            if (!foundItem) {
-                const newItem = {
-                    country: currentItem.countryLabel,
-                    mainCategory: currentItem.mainCategory,
-                    objectCountTotal: currentItem.objectCount
-                }
-
-                // Push the new item to the newItems array
-                newItems.push(newItem)
-            } else {
-                // If the country does exist in the new item array, add current item objectCount to objectCountTotal of that item
-                foundItem.objectCountTotal = foundItem.objectCountTotal + currentItem.objectCount
-            }
-
-            // Return newItems array
-            return newItems
-		}, [])
+export default function combineArrays() {
+    let combinedArray = [];
+  
+    categoryArray.map(categoryItem => {
+      combinedArray.push(runQuery(categoryItem.categoryName, categoryItem.termMasterId));
+    });
+  
+    return Promise.all(combinedArray).then(data => {
+      // The following line of code was written by user Gumbo from https://stackoverflow.com/a/10865042
+      // It merges the array of arrays (that was fed) to a single array
+      let merged = [].concat.apply([], data);
+      return merged
+    })
 }
 ```
 
-## Het resultaat
-Wat ik op dit moment heb zijn 19 arrays, 1 per query, waarin voor ieder land een object is aangemaakt met deze properties:
-* Country
-* MainCategory
-* ObjectCountTotal 
+## PROCES - 3: compareArray
+Na de vorige stap is het tijd om de objecten in de gigantische array, waarin de 19 arrays zijn samengevoegd, met elkaar te gaan vergelijken. Ook hier maak ik weer gebruik van reduce. Eigenlijk is dit bijna dezelfde functie als formatData. Ik voeg iedere keer dat ik een nieuw land tegenkom, een kopie van dit item toe aan een nieuwe array. Mocht het land van het huidige item al in de nieuwe array staan, dan check ik of de objectCountTotal hoger/lager is dan die van het huidige item. Is hij lager, dan gebeurt er niets. Is hij hoger, dan worden de objectCountTotal en categoryWithMostObjects overschreven. Nadat de functie over alle items heeft geloopt resulteert dit in een lijst van 120 landen met een categoryWithMostObjects property. In deze property staat de hoofdcategorie met de meeste objecten voor dit land.
+
+```javascript
+export default function(results) {
+    return results.reduce((newItems, currentItem) => {
+        
+        // Is there an item that has a country property that's equal to the current item country property?
+        const foundItem = newItems.find(item => item.country === currentItem.country)
+
+        // If the country doesn't exist in the new item array, create it as a new object with the necessary properties
+        if (!foundItem) {
+            const newItem = {
+                country: currentItem.country,
+                countryGeo: currentItem.countryGeo,
+                countryLat: currentItem.countryLat,
+                countryLong: currentItem.countryLong,
+                categoryWithMostObjects: currentItem.mainCategory,
+                objectCountTotal: currentItem.objectCountTotal,
+            }
+
+            // Push the new item to the newItems array
+            newItems.push(newItem)
+        } else if (foundItem.objectCountTotal < currentItem.objectCountTotal) {
+            // If the country does exist in the new item array, check if it's mainCategory objectCountTotal is bigger than the one of the country in the array
+            // Is it bigger? Replace the categoryWithMostObjects and objectCountTotal
+            // Is it smaller? Do nothing, as this means this mainCategory isn't the biggest of the country in question
+            foundItem.categoryWithMostObjects = currentItem.mainCategory
+            foundItem.objectCountTotal = currentItem.objectCountTotal
+        }
+
+        // Return newItems array
+        return newItems
+    }, [])
+}
+```
+
+## Afsluitend
+Als laatste is er nog een functie waarin ik de eerder genoemde functies op de juiste volgorde aanroep. Na deze functie kan ik met de data aan de slag in d3.
+
+```javascript
+import compareArray from "./compareArray";
+import combineArrays from "./combineArrays";
+
+export default function createFinalArray() {
+    return combineArrays().then(result => {
+      console.log("Result from combine array: ", result);
+      let compared = compareArray(result);
+      return compared
+    })
+}
+```
