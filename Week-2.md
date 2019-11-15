@@ -154,3 +154,8 @@ createViz();
 </details>
 
 Ik had wat moeite met de volgorde waarop de elementen in de SVG werden getekend, zo kwamen de cirkels eerst onder de landen terecht. Dit heb ik samen met Kris Kuiper opgelost door de plotLocations functie pas aan te roepen wanneer drawMap klaar is.
+
+Als ik terug kijk op vandaag merk ik vooral dat ik veel moeite heb met het werkend krijgen van veel dingen. Zo duurde het erg lang voordat ik d3 fatsoenlijk kon gebruiken in een lokale omgeving in plaats van op Vizhub. Ik wilde erg graag mijn opgehaalde data gebruiken i.p.v. een lokaal bestand met data, maar dit maakte het wel lastiger.
+
+## Vrijdag 15 november
+Op vrijdag wordt mijn werk beoordeeld, dus ik ben voornamelijk aan de slag gegaan met het zorgen dat alles in de READme en wiki zo up-to-date mogelijk is. Verder wilde ik een laatste slag slaan in mijn visualisatie met D3 door de geplotte cirkels te vervangen met tekst waarin de categoryWithMostObjects wordt weergegeven.
