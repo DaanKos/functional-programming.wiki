@@ -4,7 +4,7 @@ Het maken van de datavisualisatie doe ik met d3.js.
 
 Ik vond het werken met d3 lastig, maar gelukkig hebben we voorbeelden gekregen waarop we onze code konden baseren.
 
-Het voorbeeld dat ik heb gebruikt is de [wereldkaart van Laurens].(https://beta.vizhub.com/Razpudding/6b3c5d10edba4c86babf4b6bc204c5f0?edit=files&file=index.js)
+Het voorbeeld dat ik heb gebruikt is de [wereldkaart van Laurens](https://beta.vizhub.com/Razpudding/6b3c5d10edba4c86babf4b6bc204c5f0?edit=files&file=index.js).
 
 De code van Laurens zijn wereldkaart is als volgt:
 ```javascript
