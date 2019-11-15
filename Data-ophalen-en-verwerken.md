@@ -92,7 +92,7 @@ export default [
 Ik heb mijn code in modules opgedeeld, zo houdt ik het overzichtelijk en zijn de functies gescheiden. Ik zal het proces beschrijven zoals het wordt uitgevoerd.
 
 ## PROCES - 1: runQuery's
-Ik run deze functie voor iedere query die ik uitvoer. Hierin wordt de data opgehaald en loopt het door een eerste opschoningspatroon.
+Ik run deze functie voor iedere query die ik heb gemaakt op basis van de array die ik bij setup heb beschreven. Hierin wordt de data opgehaald en loopt het door een eerste opschoningspatroon.
 
 ```javascript
 import formatData from "./formatData";
