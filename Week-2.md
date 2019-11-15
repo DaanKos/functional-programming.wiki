@@ -157,5 +157,9 @@ Ik had wat moeite met de volgorde waarop de elementen in de SVG werden getekend,
 
 Als ik terug kijk op vandaag merk ik vooral dat ik veel moeite heb met het werkend krijgen van veel dingen. Zo duurde het erg lang voordat ik d3 fatsoenlijk kon gebruiken in een lokale omgeving in plaats van op Vizhub. Ik wilde erg graag mijn opgehaalde data gebruiken i.p.v. een lokaal bestand met data, maar dit maakte het wel lastiger.
 
+Mijn uiteindelijke d3 code is te lezen op de [D3 datavisualisatie](https://github.com/DaanKos/functional-programming/wiki/D3-datavisualisatie) pagina in de wiki.
+
 ## Vrijdag 15 november
-Op vrijdag wordt mijn werk beoordeeld, dus ik ben voornamelijk aan de slag gegaan met het zorgen dat alles in de READme en wiki zo up-to-date mogelijk is. Verder wilde ik een laatste slag slaan in mijn visualisatie met D3 door de geplotte cirkels te vervangen met tekst waarin de categoryWithMostObjects wordt weergegeven.
+Op vrijdag wordt mijn werk beoordeeld, dus ik ben voornamelijk aan de slag gegaan met het zorgen dat alles in de READme en wiki zo up-to-date mogelijk is.
+
+Verder wilde ik een laatste slag slaan in mijn visualisatie met D3 door de geplotte cirkels te vervangen met tekst waarin de categoryWithMostObjects wordt weergegeven. Dit lukte redelijk snel. De rest van de dag (tot de beoordeling) heb ik besteed aan het maken van kleine aanpassingen en zo ver mogelijk realiseren van mijn concept.
