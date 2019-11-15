@@ -85,7 +85,7 @@ Later op donderdag heeft iedereen zijn concept gepresenteerd aan iemand die werk
 
 Voor het einde van de dag heb ik ook geëxperimenteerd met het maken van een wereldkaart. Deze is gebaseerd op het voorbeeld van Laurens, deze code heb ik gekopieerd en hier heb ik de nodige wijzigingen aan gemaakt om er voor te zorgen dat ik mijn eigen data gebruik.
 
-![Wereldkaart experiment met eigen data](https://i.imgur.com/1cSSxEf.png)
+![Wereldkaart experiment met eigen data](https://i.imgur.com/KeiBXaf.png)
 
 <details>
 <summary>De code waarin ik voor ieder land in mijn verwerkte data een cirkel plot in het midden van dit land, op een wereldkaart (click me!)</summary>
