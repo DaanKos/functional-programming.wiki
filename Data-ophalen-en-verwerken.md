@@ -280,3 +280,9 @@ export default function createFinalArray() {
     })
 }
 ```
+
+In principe kun je het doorgelopen proces tekstueel als volgt zien:
+1. Ik heb 19 verschillende arrays met verschillende objecten, waarin de objectaantallen per subcategorie van een hoofdcategorie, per land staan
+2. Ik heb 19 verschillende arrays met verschillende objecten, waarin de objectaantallen per hoofdcategorie, per land staan
+3. Ik heb 1 gigantische array met verschillende objecten, waarin alle objecten van de 19 arrays van stap 2 staan
+4. Ik heb 1 array met verschillende objecten, waarin de categorie met de meeste objecten, per land staan.
