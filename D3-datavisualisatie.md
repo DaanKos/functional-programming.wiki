@@ -280,3 +280,9 @@ function plotCategoryPerCountry(result) {
         .style("text-anchor", "middle")
 }
 ```
+
+***
+
+Alles bij elkaar levert deze visualisatie op:
+
+![Afbeelding huidige uitwerking concept](https://i.imgur.com/FBgKnYd.png)
