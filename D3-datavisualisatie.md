@@ -130,11 +130,11 @@ function createViz() {
             .attr('class', 'country')
             .attr('d', pathGenerator)
 
-          plotLocations(result)
+            plotCategoryPerCountry(result)
         })
     }
 
-    function plotLocations(result) {
+    function plotCategoryPerCountry(result) {
         console.log("This is result in d3: ", result);
         
         svg
@@ -161,7 +161,7 @@ createViz();
 
 ***
 
-## Wat heb ik aangepast aan de code van Laurens
+## Wat heb ik weggehaald t.o.v. de code van Laurens
 
 Ik heb de volgende stukken code weggehaald, omdat ik op het moment dat ik d3 ga gebruiken al de data die ik wil hebben beschikbaar heb.
 ```javascript
@@ -181,9 +181,10 @@ SELECT ?svcn ?lat ?long ?landLabel WHERE {
 const endpoint = "https://api.data.netwerkdigitaalerfgoed.nl/datasets/ivo/NMVW/services/NMVW-40/sparql"
 ```
 
-Hetzelfde geldt voor de eerste functie in plotLocations.
+Hetzelfde geldt voor plotLocations.
 ```javascript
-fetch(endpoint +"?query="+ encodeURIComponent(query) + "&format=json")
+function plotLocations() {
+  fetch(endpoint +"?query="+ encodeURIComponent(query) + "&format=json")
     .then(data => data.json())
   	.then(json => json.results.bindings)
     .then(results => {
@@ -193,4 +194,66 @@ fetch(endpoint +"?query="+ encodeURIComponent(query) + "&format=json")
         result.long = Number(result.long.value)
       })    
     	console.log(results)
+      
+    svg
+        .selectAll('circle')
+        .data(results)
+        .enter()
+        .append('circle')
+        .attr('class', 'circles')
+        .attr('cx', function(d) {
+          return projection([d.long, d.lat])[0]
+        })
+        .attr('cy', function(d) {
+          return projection([d.long, d.lat])[1]
+        })
+        .attr('r', '0px')
+    		//Opacity is quite heavy on the rendering process so I've turned it off	
+    		//.attr('opacity', .5)
+        .transition()
+    				.delay(function(d, i) { return i * circleDelay; })
+            .duration(1500)
+            .ease(d3.easeBounce)
+            .attr('r', circleSize+'px')
+  })
+}
+```
+
+En de in plotLocations gebruikte consts heb ik verwijderd.
+```javascript
+const circleDelay = 10
+const circleSize = 8
+```
+
+***
+
+## Wat heb ik toegevoegd t.o.v. de code van Laurens
+
+Bij mij wordt de visualisatie aangemaakt wanneer ik de benodigde data binnen heb. Dit gebeurt dus in een functie, waarbij ik wacht tot createFinalArray klaar is, waardoor ik de daar uit voortkomende array kan gebruiken in de visualisatie.
+
+```javascript
+function createViz() {
+  createFinalArray().then(result => {
+```
+
+In de drawMap functie geef ik result mee, dit doe ik omdat ik pas na de drawMap wil beginnen met plotCategoryPerCountry, en plotCategoryPerCountry heeft de opgehaalde data nodig.
+
+```javascript
+drawMap(result)
+
+function drawMap(result) {
+      d3.json('https://unpkg.com/world-atlas@1.1.4/world/110m.json')
+        .then(data => {
+          const countries = feature(data, data.objects.countries);
+          svg
+            .selectAll('path')
+            .data(countries.features)
+            .enter()
+            .append('path')
+            .attr('class', 'country')
+            .attr('d', pathGenerator)
+
+            plotCategoryPerCountry(result)
+        })
+    }
 ```
