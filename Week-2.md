@@ -80,3 +80,75 @@ var textLabels = text
 ```
 
 </details>
+
+Later op donderdag heeft iedereen zijn concept gepresenteerd aan iemand die werkzaam is bij de opdrachtgever. Ik heb mijn concept aan Richard gepresenteerd. Hij begreep het concept, en had er weinig op aan te merken.
+
+Voor het einde van de dag heb ik ook geëxperimenteerd met het maken van een wereldkaart. Deze is gebaseerd op het voorbeeld van Laurens, deze code heb ik gekopieerd en hier heb ik de nodige wijzigingen aan gemaakt om er voor te zorgen dat ik mijn eigen data gebruik.
+
+<details>
+<summary>De code waarin ik voor ieder land in mijn verwerkte data een cirkel plot in het midden van dit land, op een wereldkaart (click me!)</summary>
+
+```
+function createViz() {
+  createFinalArray().then(result => {
+    console.log("Result given to create final array: ", result);
+    console.log("Can create viz in this function, result is available...");
+
+    const svg = select('svg')
+    const projection = geoNaturalEarth1()
+    const pathGenerator = geoPath().projection(projection)
+
+    setupMap()
+    drawMap(result)
+
+    function setupMap(){
+      svg
+        .append('path')
+        .attr('class', 'sphere')
+        .attr('d', pathGenerator({ type: 'Sphere' }))
+    }
+
+    function drawMap(result) {
+      d3.json('https://unpkg.com/world-atlas@1.1.4/world/110m.json')
+        .then(data => {
+          const countries = feature(data, data.objects.countries);
+          svg
+            .selectAll('path')
+            .data(countries.features)
+            .enter()
+            .append('path')
+            .attr('class', 'country')
+            .attr('d', pathGenerator)
+
+          plotLocations(result)
+        })
+    }
+
+    function plotLocations(result) {
+        console.log("This is result in d3: ", result);
+
+        svg
+            .selectAll('circle')
+            .data(result)
+            .enter()
+            .append('circle')
+            .attr('class', 'circles')
+            .attr('cx', function(d) {
+              return projection([d.countryLong, d.countryLat])[0]
+            })
+            .attr('cy', function(d) {
+              return projection([d.countryLong, d.countryLat])[1]
+            })
+            .attr('r', '8px')
+            //Opacity is quite heavy on the rendering process so I've turned it off
+            //.attr('opacity', .5)
+    }
+  })
+}
+
+createViz();
+```
+
+</details>
+
+Ik had wat moeite met de volgorde waarop de elementen in de SVG werden getekend, zo kwamen de cirkels eerst onder de landen terecht. Dit heb ik samen met Kris Kuiper opgelost door de plotLocations functie pas aan te roepen wanneer drawMap klaar is.
