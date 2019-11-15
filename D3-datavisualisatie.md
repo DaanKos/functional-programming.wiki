@@ -257,3 +257,26 @@ function drawMap(result) {
         })
     }
 ```
+
+De plotCategoryPerCountry functie. Deze is qua structuur en opbouw gebaseerd op de plotLocations functie van Laurens. In deze functie gebruik ik de lat/long om op de juiste plek op de kaart de categoryWithMostObjects te weergeven.
+
+```javascript
+function plotCategoryPerCountry(result) {
+    console.log("This is result in d3: ", result);
+
+    svg
+        .selectAll('text')
+        .data(result)
+        .enter()
+        .append('text')
+        .attr('class', 'categoryLabel')
+        .attr('x', function(d) {
+            return projection([d.countryLong, d.countryLat])[0]
+        })
+        .attr('y', function(d) {
+            return projection([d.countryLong, d.countryLat])[1]
+        })
+        .text(d => d.categoryWithMostObjects.slice(4))
+        .style("text-anchor", "middle")
+}
+```
